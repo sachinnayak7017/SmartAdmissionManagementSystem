@@ -11,8 +11,8 @@
 	<groupId>com.spring</groupId>
 	<artifactId>SmartAdmissionManagementSystemPro</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>SmartAdmissionManagementSystemPro</name>
-	<description>Demo project for Spring Boot</description>
+	<name>smart-admission-management-system</name>
+	<description>Smart Admission Management System - Spring Boot web app for student admissions</description>
 	<properties>
 		<java.version>17</java.version>
 	</properties>

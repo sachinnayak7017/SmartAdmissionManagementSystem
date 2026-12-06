@@ -2,6 +2,7 @@ package com.spring.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -16,11 +17,14 @@ public class SignUp_StudentService implements SignUp_StudentInterface{
 	@Autowired
 	private SignUpStudentRepo signupRepo;
 
+	@Autowired
+	private PasswordEncoder passwordEncoder;
+
 
 	@Override
 	public SignUp_Student saveStudent(SignUp_Student signup , String url) {
 
-		String password = (signup.getPassword());
+		String password = passwordEncoder.encode(signup.getPassword());
 		signup.setPassword(password);
 		signup.setRole("ROLE_STUDENT");
 		

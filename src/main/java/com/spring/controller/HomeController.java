@@ -5,6 +5,7 @@ import java.security.Principal;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,6 +27,10 @@ import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class HomeController {
+
+	@Autowired
+	private PasswordEncoder passwordEncoder;
+
 
 	@Autowired
 	private UserService userService;
@@ -82,14 +87,14 @@ public class HomeController {
 	@GetMapping("/student_signin")
 	public String studentSignin() {
 
-		return "student_login";
+		return "student-sign-up";
 
 	}
 	
 	@GetMapping("/student_register")
 	public String studentRegister() {
 
-		return "student_register";
+		return "student-sign-up";
 
 	}
 
@@ -156,19 +161,19 @@ public class HomeController {
 	    if (studentOptional.isPresent()) {
 	        SignUp_Student student = studentOptional.get();
 
-	        if (student.getPassword().equals(password)) {
+	        if ((student.getPassword().startsWith("$2") ? passwordEncoder.matches(password, student.getPassword()) : student.getPassword().equals(password))) {
 	            // Successful login
 	            redirectAttributes.addAttribute("email", email); // Add email as a redirect attribute
 	            return "redirect:/student/student_dashboard";
 	        } else {
 	            // Password does not match
 	            model.addAttribute("error", "Invalid password");
-	            return "student_login";
+	            return "student-sign-up";
 	        }
 	    } else {
 	        // No student found with the given email
 	        model.addAttribute("error", "No account found with this email");
-	        return "student_login";
+	        return "student-sign-up";
 	    }
 	}
 }

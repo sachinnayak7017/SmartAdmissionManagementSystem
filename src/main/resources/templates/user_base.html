@@ -19,11 +19,14 @@
 
 	<link rel="stylesheet" th:href="@{/css/style1.css}" />
 	<link rel="stylesheet" th:href="@{/css/sidebar.css}" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" th:href="@{/CSS/app-theme.css}" />
 	<title th:text="${title}"></title>
 </head>
 
 
-<body>
+<body class="app-shell">
 
 	<!-- Navbar -->
 
@@ -80,18 +83,18 @@
 		<a id="profile-link" href="" th:href="@{/user/profile}" class="item"><i class="fa-solid fa-user"></i> User
 			Profile</a>
 
-		<a href="" th:href="@{/user/signup_student}" class="item"><i class="fa-solid fa-user"></i> SignUp Student</a>
+		<a href="" th:href="@{/user/signup_student}" class="item"><i class="fa-solid fa-id-card"></i> Sign Up Student</a>
 
-		<a href="" th:href="@{/user/add_student_details}" class="item"><i class="fa-solid fa-user"></i> Add Student</a>
+		<a href="" th:href="@{/user/add_student_details}" class="item"><i class="fa-solid fa-user-plus"></i> Add Student</a>
 
-		<a href="" th:href="@{/user/view_students_details}" class="item"><i class="fa-solid fa-user"></i> View
+		<a href="" th:href="@{/user/view_students_details}" class="item"><i class="fa-solid fa-users"></i> View
 			Students</a>
-		<a href="" th:href="@{/user/generate-template}" class="item"><i class="fa-solid fa-user"></i> Format Genrate
+		<a href="" th:href="@{/user/generate-template}" class="item"><i class="fa-solid fa-file-excel"></i> Excel Template
 		</a>
 
-		<a href="" th:href="@{/user/fileupoad}" class="item"><i class="fa-solid fa-user"></i> Import
+		<a href="" th:href="@{/user/fileupoad}" class="item"><i class="fa-solid fa-file-import"></i> Import
 			Students</a>
-		<a href="" th:href="@{/user/exportStudentsDetails}" class="item"><i class="fa-solid fa-user"></i> Export
+		<a href="" th:href="@{/user/exportStudentsDetails}" class="item"><i class="fa-solid fa-file-export"></i> Export
 			Details</a>
 
 		<a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
@@ -126,6 +129,12 @@
 		crossorigin="anonymous"></script>
 
 	<script th:src="@{static/JS/script.js}"></script>
+	<script>
+		/* highlight current sidebar link */
+		document.querySelectorAll(".sidebar a.item").forEach(function (a) {
+			if (a.getAttribute("href") && location.pathname.indexOf(a.getAttribute("href")) === 0) a.classList.add("active");
+		});
+	</script>
 </body>
 
 </html>
